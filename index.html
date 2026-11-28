@@ -41,7 +41,18 @@
             <a class="nav-item" href="#practiceSection" data-target="practiceSection">Practice</a>
             <a class="nav-item" href="#amcSection" data-target="amcSection">AMC 10/12</a>
             <a class="nav-item" href="#amc8Section" data-target="amc8Section">AMC 8</a>
-            <a class="nav-item" href="#aimeSection" data-target="aimeSection">AIME</a>
+            <div class="nav-dropdown" id="aimeDropdown">
+                <button type="button" class="nav-item nav-dropdown-trigger" id="aimeDropdownTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="aimeDropdownMenu">
+                    <span>AIME</span>
+                    <svg class="nav-dropdown-caret" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/>
+                    </svg>
+                </button>
+                <div class="nav-dropdown-menu" id="aimeDropdownMenu" role="menu" aria-labelledby="aimeDropdownTrigger">
+                    <a class="nav-dropdown-item" href="#aimeSection" data-target="aimeSection" role="menuitem">Results</a>
+                    <a class="nav-dropdown-item" href="aime-information.html" role="menuitem">Information</a>
+                </div>
+            </div>
             <button class="nav-contact contact-nav" type="button">Contact Us</button>
         </nav>
     </header>
@@ -307,7 +318,13 @@
                         <li>
                             <a class="footer-link footer-item" href="#aimeSection" data-target="aimeSection">
                                 <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
-                                <span>AIME</span>
+                                <span>AIME Results</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="aime-information.html">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                <span>AIME Information</span>
                             </a>
                         </li>
                         <li>

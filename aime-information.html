@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIME 2027 Cut-offs: Asian Edition</title>
+    <meta name="description" content="Fixed AIME 2027 thresholds (AMC 10: 100, AMC 12: 85), a score calculator, guessing logic and an IGL checklist for students in Asia.">
+    <meta property="og:title" content="AIME 2027 Cut-offs: Asian Edition">
+    <meta property="og:description" content="Score calculator, required-correct table and an Asia checklist for AMC 10/12 students.">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="logo-images/favicon-32.png?v=5">
+    <link rel="icon" type="image/png" sizes="192x192" href="logo-images/favicon-192.png?v=5">
+    <link rel="icon" type="image/png" sizes="512x512" id="favicon" href="logo-images/favicon-final.png?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="logo-images/favicon-final.png?v=5">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({
+                publicKey: "siCnhr_d1sVgXtjyO",
+            });
+        })();
+    </script>
+</head>
+<body>
+    <header class="top-bar">
+        <a href="index.html">
+            <img src="logo-images/logo-amc.png" alt="AMC Logo" class="top-logo">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="top-texts" id="siteNav">
+            <button type="button" class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+            <a class="nav-item" href="index.html#homeSection">Home</a>
+            <a class="nav-item" href="index.html#registrationSection">Registration</a>
+            <a class="nav-item" href="index.html#practiceSection">Practice</a>
+            <a class="nav-item" href="index.html#amcSection">AMC 10/12</a>
+            <a class="nav-item" href="index.html#amc8Section">AMC 8</a>
+            <div class="nav-dropdown" id="aimeDropdown">
+                <button type="button" class="nav-item nav-dropdown-trigger active" id="aimeDropdownTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="aimeDropdownMenu">
+                    <span>AIME</span>
+                    <svg class="nav-dropdown-caret" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/>
+                    </svg>
+                </button>
+                <div class="nav-dropdown-menu" id="aimeDropdownMenu" role="menu" aria-labelledby="aimeDropdownTrigger">
+                    <a class="nav-dropdown-item" href="index.html#aimeSection" role="menuitem">Results</a>
+                    <a class="nav-dropdown-item is-current" href="aime-information.html" role="menuitem" aria-current="page">Information</a>
+                </div>
+            </div>
+            <button class="nav-contact contact-nav" type="button">Contact Us</button>
+        </nav>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <main class="aime-info-main">
+        <section class="aime-info-hero">
+            <div class="aime-info-container">
+                <span class="section-chip">Asia Maths Alliance · Asian Edition</span>
+                <h1>AIME 2027 Cut-offs: What Students in Asia Need to Know</h1>
+                <p class="aime-info-lede">The AIME bar is now a fixed number, so you can work out your target before you ever sit the paper. Here is the arithmetic, the guessing logic, and the Asia-specific step that most families overlook.</p>
+
+                <div class="aime-info-cards">
+                    <div class="aime-info-card">
+                        <div class="aime-info-big">100</div>
+                        <div class="aime-info-card-title">AMC 10</div>
+                        <div class="aime-info-small">Minimum score for the 2026–27 cycle, out of 150.</div>
+                    </div>
+                    <div class="aime-info-card">
+                        <div class="aime-info-big">85</div>
+                        <div class="aime-info-card-title">AMC 12</div>
+                        <div class="aime-info-small">Minimum score for the 2026–27 cycle, out of 150.</div>
+                    </div>
+                </div>
+                <p class="aime-info-small">Both numbers are reported by MAA and widely republished. They replace the old system in which the cut-off moved each year with the top 2.5% (AMC 10) and 5% (AMC 12). Meeting a score is necessary, not sufficient: age, grade and regional rules still apply.</p>
+            </div>
+        </section>
+
+        <section class="aime-info-section aime-info-section--white">
+            <div class="aime-info-container">
+                <h2>Why this matters more for Asian candidates</h2>
+                <p>In the old percentile model, a hard paper or a strong cohort could shift the line. Under fixed thresholds, a student in Singapore, Seoul or Surabaya faces exactly the same target as one in Chicago. Reports also indicate that international results no longer influence the cut-offs, so a record turnout in our region neither raises nor lowers your line.</p>
+                <p>What <em>does</em> differ is the route. Students outside the US and Canada register through the AMC International programme, and the local International Group Leader (IGL) decides how AIME invitations, sittings and fees are handled in that country or region.</p>
+
+                <h2>Step one: get the score right</h2>
+                <p>Every AMC 10/12 paper has 25 questions. A correct answer earns 6, a blank earns 1.5, and a wrong answer earns nothing.</p>
+                <div class="aime-info-formula">Score = 6 × correct + 1.5 × blank</div>
+                <p>Because all scores are multiples of 1.5, the lowest total that clears 100 is 100.5, and the lowest that clears 85 is 85.5.</p>
+            </div>
+        </section>
+
+        <section class="aime-info-section aime-info-section--soft">
+            <div class="aime-info-container">
+                <h2>Score calculator</h2>
+                <div class="aime-info-calc">
+                    <label for="t">Contest</label>
+                    <select id="t">
+                        <option value="100">AMC 10 (target 100)</option>
+                        <option value="85">AMC 12 (target 85)</option>
+                    </select>
+                    <div class="aime-info-calc-row">
+                        <div>
+                            <label for="c">Correct</label>
+                            <input id="c" type="number" min="0" max="25" value="14">
+                        </div>
+                        <div>
+                            <label for="b">Blank</label>
+                            <input id="b" type="number" min="0" max="25" value="11">
+                        </div>
+                        <div>
+                            <label for="w">Wrong (auto)</label>
+                            <input id="w" disabled value="0">
+                        </div>
+                    </div>
+                    <button id="go" class="aime-info-calc-btn" type="button">Calculate</button>
+                    <div id="out" class="aime-info-out" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="aime-info-section aime-info-section--white">
+            <div class="aime-info-container">
+                <h2>How many correct answers do you need?</h2>
+                <p>The answer depends on how many wrong answers you give. Assume everything else is left blank:</p>
+                <div class="aime-info-scroll">
+                    <table id="need" class="aime-info-table"></table>
+                </div>
+                <p class="aime-info-small">Each wrong answer costs 1.5 points compared with leaving that question blank, which is why careless guesses quietly push the required count up.</p>
+
+                <h2>Guess or leave blank?</h2>
+                <p>If you believe an answer has probability <em>p</em> of being right, guessing is worth 6<em>p</em> points against a guaranteed 1.5. The break-even is <strong>p = 25%</strong>. With four genuinely equal options you are indifferent; with three or fewer, guessing wins on average; with five, a blank is better.</p>
+                <p>One caution: expected points and the chance of clearing a line are different goals. If you are sitting just under the target with one question left, a gamble can be sensible. If you are already over it, a blank protects you.</p>
+            </div>
+        </section>
+
+        <section class="aime-info-section aime-info-section--mint">
+            <div class="aime-info-container">
+                <h2>Your Asia checklist after the results</h2>
+                <ol class="aime-info-steps">
+                    <li><strong>Confirm your official score</strong> and which paper (10 or 12, A or B) it came from.</li>
+                    <li><strong>Contact your IGL first.</strong> Ask how AIME registration works in your country, when the sitting is, and what it costs.</li>
+                    <li><strong>Check eligibility.</strong> Commonly cited rules include a minimum age of 13 on the AIME date, plus age and grade caps for each AMC level. Map your local school year carefully, since systems such as the IB, A-Levels, Indian boards and Korean grades don’t line up neatly with US grades.</li>
+                    <li><strong>Plan the gap.</strong> Treat the weeks before the sitting as a separate training block: AIME has 15 integer-answer questions over three hours, which rewards depth rather than speed.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="aime-info-section aime-info-section--soft">
+            <div class="aime-info-container">
+                <h2>Quick answers</h2>
+                <details class="aime-info-faq">
+                    <summary>Do my A and B scores add together?</summary>
+                    <p>No. They are separate sittings. Either one that meets the target is enough.</p>
+                </details>
+                <details class="aime-info-faq">
+                    <summary>Does AMC 8 lead to AIME?</summary>
+                    <p>No. AMC 8 scores one point per correct answer, nothing for blanks, and does not qualify anyone directly for AIME.</p>
+                </details>
+                <details class="aime-info-faq">
+                    <summary>Is a calculator allowed?</summary>
+                    <p>No calculators are permitted on AMC 8, 10 or 12.</p>
+                </details>
+                <details class="aime-info-faq">
+                    <summary>Can I rely on this page for my registration?</summary>
+                    <p>No. Use it to plan and practise. Your IGL and MAA remain the authority on eligibility and invitations.</p>
+                </details>
+
+                <div class="aime-info-sources">
+                    <p><strong>Sources checked:</strong> MAA AIME information and AMC policies (2026–27), MAA AMC International programme page, and Art of Problem Solving’s AMC and AIME wiki pages. Rules change; verify with your IGL.</p>
+                    <p>Asia Maths Alliance · <em>Thinkers. Not Trophies.</em></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <p class="footer-org">Asia Math Alliance</p>
+                    <p class="footer-desc">American Mathematics Competitions results for students in Southeast Asia and schools affiliated with the Asia Math Alliance.</p>
+                </div>
+                <nav class="footer-col" aria-label="Footer navigation">
+                    <h2 class="footer-heading">Quick links</h2>
+                    <ul class="footer-list">
+                        <li>
+                            <a class="footer-item" href="index.html#homeSection">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l9 8h-3v10h-5v-6H11v6H6V11H3l9-8z"/></svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="index.html#aboutSection">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+                                <span>About</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="index.html#registrationSection">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                                <span>Registration</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="index.html#practiceSection">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 21h6v-1.5H9V21zm3-19C7.58 2 4 5.58 4 10c0 2.54 1.19 4.81 3.05 6.3.55.44.95 1.08.95 1.8V19h8v-.9c0-.72.4-1.36.95-1.8C17.81 14.81 19 12.54 19 10c0-4.42-3.58-8-8-8zm0 2c3.31 0 6 2.69 6 6 0 1.99-1.01 3.74-2.53 4.78-.5.35-.94.82-1.24 1.37h-4.46c-.3-.55-.74-1.02-1.24-1.37C7.01 13.74 6 11.99 6 10c0-3.31 2.69-6 6-6z"/></svg>
+                                <span>Practice</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="index.html#amcSection">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14-5-5 1.4-1.4 3.6 3.6 7.6-7.6L20 8l-8 9z"/></svg>
+                                <span>AMC 10/12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="index.html#amc8Section">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16l-7-3.5L5 20V4a2 2 0 0 1 2-2zm1 6h8v2H8V8zm0 4h8v2H8v-2z"/></svg>
+                                <span>AMC 8</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="index.html#aimeSection">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+                                <span>AIME Results</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="aime-information.html">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                <span>AIME Information</span>
+                            </a>
+                        </li>
+                        <li>
+                            <button class="footer-link footer-link-btn footer-item contact-nav" type="button">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+                                <span>Contact Us</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="footer-col">
+                    <h2 class="footer-heading">Contact</h2>
+                    <ul class="footer-list footer-contact-list">
+                        <li>
+                            <a class="footer-item" href="mailto:asiamaths@gmail.com">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+                                <span>asiamaths@gmail.com</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="https://wa.me/6591683007" target="_blank" rel="noopener noreferrer">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                                <span>WhatsApp: +65 9168 3007</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2 class="footer-heading">Follow us</h2>
+                    <ul class="footer-list footer-social-list">
+                        <li>
+                            <a class="footer-item" href="https://www.facebook.com/AsiaMathSG/" target="_blank" rel="noopener noreferrer">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                <span>Facebook</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-item" href="https://asiamathsalliance.com/" target="_blank" rel="noopener noreferrer">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.17a15.7 15.7 0 0 0-1.2-4.32A8.03 8.03 0 0 1 19.93 11zM12 4.07c.95 1.37 1.74 3.08 2.12 5.03H9.88C10.26 7.15 11.05 5.44 12 4.07zM8.27 4.68A15.7 15.7 0 0 0 7.07 11H3.9a8.03 8.03 0 0 1 4.37-6.32zM3.9 13h3.17c.26 1.55.7 3.01 1.2 4.32A8.03 8.03 0 0 1 3.9 13zm5.97 6.25c-.38-1.95-1.17-3.66-2.12-5.03h4.24c-.38 1.37-1.17 3.08-2.12 5.03zM15.73 19.32c.5-1.31.94-2.77 1.2-4.32h3.17a8.03 8.03 0 0 1-4.37 4.32zM16.93 11c-.26-1.55-.7-3.01-1.2-4.32A8.03 8.03 0 0 1 20.1 13h-3.17z"/></svg>
+                                <span>asiamathsalliance.com</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="footer-social-icons" aria-label="Social media">
+                        <a class="footer-social-btn" href="https://www.facebook.com/AsiaMathSG/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a class="footer-social-btn" href="https://asiamathsalliance.com/" target="_blank" rel="noopener noreferrer" aria-label="Asia Maths Alliance website">
+                            <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.17a15.7 15.7 0 0 0-1.2-4.32A8.03 8.03 0 0 1 19.93 11zM12 4.07c.95 1.37 1.74 3.08 2.12 5.03H9.88C10.26 7.15 11.05 5.44 12 4.07zM8.27 4.68A15.7 15.7 0 0 0 7.07 11H3.9a8.03 8.03 0 0 1 4.37-6.32zM3.9 13h3.17c.26 1.55.7 3.01 1.2 4.32A8.03 8.03 0 0 1 3.9 13zm5.97 6.25c-.38-1.95-1.17-3.66-2.12-5.03h4.24c-.38 1.37-1.17 3.08-2.12 5.03zM15.73 19.32c.5-1.31.94-2.77 1.2-4.32h3.17a8.03 8.03 0 0 1-4.37 4.32zM16.93 11c-.26-1.55-.7-3.01-1.2-4.32A8.03 8.03 0 0 1 20.1 13h-3.17z"/></svg>
+                        </a>
+                        <a class="footer-social-btn" href="mailto:asiamaths@gmail.com" aria-label="Email">
+                            <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+                        </a>
+                        <a class="footer-social-btn" href="https://wa.me/6591683007" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asia Math Alliance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="enquiryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Enquiry Form</h2>
+            <p class="enquiry-subtext">Email us at asiamaths@gmail.com or WA: +65 9168 3007.</p>
+            <form id="enquiryForm">
+                <label for="enquiryName">Full Name:</label>
+                <input type="text" id="enquiryName" placeholder="Your full name" required>
+                <label for="enquiryEmail">Email Address:</label>
+                <input type="email" id="enquiryEmail" placeholder="example@email.com" required>
+                <label for="enquiryCategory">Which category did you participate in?</label>
+                <select id="enquiryCategory" required>
+                    <option value="" disabled selected hidden>Select your category</option>
+                    <option value="AMC 10A">AMC 10A</option>
+                    <option value="AMC 10B">AMC 10B</option>
+                    <option value="AMC 12A">AMC 12A</option>
+                    <option value="AMC 12B">AMC 12B</option>
+                    <option value="AMC 12B Resit">AMC 12B Resit</option>
+                    <option value="AMC 8">AMC 8</option>
+                    <option value="AIME I">AIME I</option>
+                    <option value="AIME II">AIME II</option>
+                </select>
+                <label for="enquiryMessage">Message:</label>
+                <textarea id="enquiryMessage" rows="4" placeholder="Your message..." required></textarea>
+                <button type="submit" id="enquirySubmit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="downloadOverlay">
+        <div id="downloadContainer">
+            <div id="downloadBarWrapper">
+                <div id="downloadLabel"></div>
+                <div id="downloadBarContainer"><div id="downloadBar"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            /* Score calculator & required-correct table */
+            var $ = function(id) { return document.getElementById(id); };
+            function upd() {
+                var c = +$('c').value || 0;
+                var b = +$('b').value || 0;
+                $('w').value = 25 - c - b;
+            }
+            $('c').oninput = upd;
+            $('b').oninput = upd;
+            upd();
+
+            $('go').onclick = function() {
+                var c = +$('c').value;
+                var b = +$('b').value;
+                var T = +$('t').value;
+                var w = 25 - c - b;
+                var o = $('out');
+                if (!(c >= 0 && b >= 0 && w >= 0) || c % 1 || b % 1) {
+                    o.innerHTML = '<span class="fail">Correct + blank can’t exceed 25, and both must be whole numbers.</span>';
+                    return;
+                }
+                var s = 6 * c + 1.5 * b;
+                var ok = s >= T;
+                o.innerHTML = 'Score: <strong>' + s + '</strong> / 150 with ' + w + ' wrong.<br>' +
+                    '<span class="' + (ok ? 'pass' : 'fail') + '">' +
+                    (ok ? 'Meets the score threshold of ' + T + ' (' + (s - T) + ' above).' : 'Below the threshold of ' + T + ' by ' + (T - s) + ' points.') +
+                    '</span><br><span class="aime-info-small">Score only. Eligibility and invitation come from MAA and your IGL.</span>';
+            };
+
+            var h = '<thead><tr><th>Wrong answers</th><th>AMC 10 (100)</th><th>AMC 12 (85)</th></tr></thead><tbody>';
+            for (var w = 0; w <= 6; w++) {
+                var a = Math.ceil((100 - 37.5 + 1.5 * w) / 4.5);
+                var d = Math.ceil((85 - 37.5 + 1.5 * w) / 4.5);
+                h += '<tr><td>' + w + '</td><td>' + a + ' correct</td><td>' + d + ' correct</td></tr>';
+            }
+            h += '</tbody>';
+            $('need').innerHTML = h;
+
+            /* Shared header navigation, AIME dropdown & Contact modal */
+            var topBar = document.querySelector('.top-bar');
+            var navToggle = $('navToggle');
+            var navClose = $('navClose');
+            var siteNav = $('siteNav');
+            var navOverlay = $('navOverlay');
+            var aimeDropdown = $('aimeDropdown');
+            var aimeDropdownTrigger = $('aimeDropdownTrigger');
+            var aimeDropdownMenu = $('aimeDropdownMenu');
+
+            function closeAimeDropdown() {
+                if (!aimeDropdown || !aimeDropdownTrigger) return;
+                aimeDropdown.classList.remove('is-open');
+                aimeDropdownTrigger.setAttribute('aria-expanded', 'false');
+            }
+
+            function openAimeDropdown() {
+                if (!aimeDropdown || !aimeDropdownTrigger) return;
+                aimeDropdown.classList.add('is-open');
+                aimeDropdownTrigger.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMobileNav() {
+                if (!siteNav || !navToggle || !navOverlay) return;
+                siteNav.classList.remove('is-open');
+                navOverlay.classList.remove('is-open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                closeAimeDropdown();
+            }
+
+            function openMobileNav() {
+                if (!siteNav || !navToggle || !navOverlay) return;
+                siteNav.classList.add('is-open');
+                navOverlay.classList.add('is-open');
+                navToggle.setAttribute('aria-expanded', 'true');
+            }
+
+            if (navToggle) {
+                navToggle.addEventListener('click', function() {
+                    if (siteNav && siteNav.classList.contains('is-open')) closeMobileNav();
+                    else openMobileNav();
+                });
+            }
+            if (navOverlay) navOverlay.addEventListener('click', closeMobileNav);
+            if (navClose) navClose.addEventListener('click', closeMobileNav);
+
+            if (aimeDropdown && aimeDropdownTrigger && aimeDropdownMenu) {
+                var menuItems = Array.prototype.slice.call(aimeDropdownMenu.querySelectorAll('.nav-dropdown-item'));
+
+                aimeDropdownTrigger.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (aimeDropdown.classList.contains('is-open')) closeAimeDropdown();
+                    else openAimeDropdown();
+                });
+
+                aimeDropdownTrigger.addEventListener('keydown', function(event) {
+                    if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        openAimeDropdown();
+                        if (menuItems[0]) menuItems[0].focus();
+                    } else if (event.key === 'Escape') {
+                        closeAimeDropdown();
+                    }
+                });
+
+                aimeDropdownMenu.addEventListener('keydown', function(event) {
+                    var currentIndex = menuItems.indexOf(document.activeElement);
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        closeAimeDropdown();
+                        aimeDropdownTrigger.focus();
+                    } else if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        var next = menuItems[(currentIndex + 1) % menuItems.length];
+                        if (next) next.focus();
+                    } else if (event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        var prev = menuItems[(currentIndex - 1 + menuItems.length) % menuItems.length];
+                        if (prev) prev.focus();
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!aimeDropdown.contains(event.target)) {
+                        closeAimeDropdown();
+                    }
+                });
+
+                aimeDropdown.addEventListener('focusout', function(event) {
+                    if (!aimeDropdown.contains(event.relatedTarget)) {
+                        closeAimeDropdown();
+                    }
+                });
+            }
+
+            if (topBar) {
+                var updateTopBarState = function() {
+                    topBar.classList.toggle('scrolled', window.scrollY > 4);
+                };
+                updateTopBarState();
+                window.addEventListener('scroll', updateTopBarState, { passive: true });
+            }
+
+            /* Enquiry modal */
+            var enquiryModal = $('enquiryModal');
+            var enquiryForm = $('enquiryForm');
+            var closeModalBtn = document.querySelector('#enquiryModal .close-modal');
+            var contactTriggers = document.querySelectorAll('.contact-nav');
+            var downloadOverlay = $('downloadOverlay');
+            var downloadContainer = $('downloadContainer');
+            var downloadBar = $('downloadBar');
+            var downloadLabel = $('downloadLabel');
+
+            function hideDownloadOverlay() {
+                if (downloadOverlay) downloadOverlay.classList.remove('is-open');
+                if (downloadContainer) downloadContainer.classList.remove('is-open');
+                if (downloadBar) downloadBar.style.width = '0%';
+            }
+
+            contactTriggers.forEach(function(trigger) {
+                trigger.addEventListener('click', function() {
+                    if (enquiryModal) enquiryModal.style.display = 'flex';
+                    closeMobileNav();
+                });
+            });
+
+            if (closeModalBtn) {
+                closeModalBtn.onclick = function() {
+                    if (enquiryForm) enquiryForm.reset();
+                    if (enquiryModal) enquiryModal.style.display = 'none';
+                };
+            }
+
+            window.addEventListener('click', function(event) {
+                if (enquiryModal && event.target === enquiryModal) {
+                    enquiryModal.style.display = 'none';
+                }
+            });
+
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    if (!enquiryForm.checkValidity()) {
+                        enquiryForm.reportValidity();
+                        return;
+                    }
+                    var params = {
+                        name: $('enquiryName').value,
+                        email: $('enquiryEmail').value,
+                        category: $('enquiryCategory').value,
+                        message: $('enquiryMessage').value
+                    };
+                    if (downloadOverlay && downloadContainer && downloadBar && downloadLabel) {
+                        downloadOverlay.classList.add('is-open');
+                        downloadContainer.classList.add('is-open');
+                        downloadLabel.textContent = 'Sending...';
+                        downloadBar.style.width = '60%';
+                    }
+                    emailjs.send('service_8u4x90m', 'template_c7v0248', params)
+                        .then(function() {
+                            if (downloadBar) downloadBar.style.width = '100%';
+                            if (downloadLabel) downloadLabel.textContent = 'Sent!';
+                            setTimeout(function() {
+                                hideDownloadOverlay();
+                                if (enquiryModal) enquiryModal.style.display = 'none';
+                                enquiryForm.reset();
+                            }, 800);
+                        })
+                        .catch(function() {
+                            hideDownloadOverlay();
+                            alert('Failed to send message. Please email us at asiamaths@gmail.com.');
+                        });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
