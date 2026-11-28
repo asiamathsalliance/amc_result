@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://competition-backend-1-zd68.onrender.com https://api.emailjs.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <script src="js/main.js"></script>
     <title>AMC 2026 Result</title>
     <link rel="stylesheet" href="css/styles.css">
@@ -13,16 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="logo-images/favicon-192.png?v=5">
     <link rel="icon" type="image/png" sizes="512x512" id="favicon" href="logo-images/favicon-final.png?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="logo-images/favicon-final.png?v=5">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function() {
-            emailjs.init({
-                publicKey: "siCnhr_d1sVgXtjyO",
-            });
-        })();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" integrity="sha384-HAH79XdRvHr6axVGh4xQWVCp14kcd32bNk4Xu0sHDHtFQ42n6BAM8ykvB47dGz6D" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="background-mesh" aria-hidden="true"></div>
@@ -426,25 +420,26 @@
             <div class="input-group name-row">
                 <div class="name-field">
                     <label for="firstNameInput">First Name:</label>
-                    <input type="text" style="font-size: 16px" id="firstNameInput" placeholder="John" required>
+                    <input type="text" style="font-size: 16px" id="firstNameInput" placeholder="John" maxlength="60" autocomplete="off" spellcheck="false" required>
                 </div>
                 <div class="name-field">
                     <label for="lastNameInput">Last Name:</label>
-                    <input type="text" style="font-size: 16px" id="lastNameInput" placeholder="Smith" required>
+                    <input type="text" style="font-size: 16px" id="lastNameInput" placeholder="Smith" maxlength="60" autocomplete="off" spellcheck="false" required>
                 </div>
                 <div class="name-field dob-field">
                     <label for="dobInput">Date of Birth:</label>
-                    <input type="date" style="font-size: 16px;" id="dobInput" onkeydown="return false" required>
+                    <input type="date" style="font-size: 16px;" id="dobInput" min="1990-01-01" max="2025-12-31" autocomplete="off" required>
                 </div>
             </div>
             <div class="input-group">
                 <label for="emailInput">Email Address:</label>
-                <input type="email" id="emailInput" placeholder="example@email.com" required>
+                <input type="email" id="emailInput" placeholder="example@email.com" maxlength="254" autocomplete="off" spellcheck="false" required>
             </div>
             <div class="input-group">
                 <label for="schoolSelect">School:</label>
-                <input type="text" id="schoolSelect" placeholder="Your school" required>
+                <input type="text" id="schoolSelect" placeholder="Your school" maxlength="120" autocomplete="off" required>
             </div>
+            <div id="turnstileContainer" class="turnstile-container" hidden></div>
             <div class="input-group">
                 <label for="categorySelect">Category:</label>
                 <select id="categorySelect" style="font-size:16px;" required>

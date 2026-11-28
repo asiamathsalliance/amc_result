@@ -18,16 +18,65 @@ document.addEventListener('DOMContentLoaded', function() {
     isAMC8 = false;
     isAIME = false
 
-    let tempFirstName, tempLastName, tempFullName, tempEmail, tempDob, tempCategory, tempResult, tempCertificate;
+    if (window.emailjs) {
+        emailjs.init({ publicKey: "siCnhr_d1sVgXtjyO" });
+    }
+
+    // Set to the Cloudflare Turnstile site key only after the backend verifies `turnstileToken`.
+    const TURNSTILE_SITE_KEY = "";
+    const RESULT_VIEW_TTL_MS = 5 * 60 * 1000;
+    let turnstileWidgetId = null;
+    let resultExpiryTimer = null;
+
+    function initTurnstile() {
+        const container = document.getElementById('turnstileContainer');
+        if (!TURNSTILE_SITE_KEY || !container) return;
+        container.hidden = false;
+        window.onTurnstileLoad = function() {
+            turnstileWidgetId = window.turnstile.render(container, { sitekey: TURNSTILE_SITE_KEY });
+        };
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+        script.async = true;
+        document.head.appendChild(script);
+    }
+
+    function getTurnstileToken() {
+        if (!TURNSTILE_SITE_KEY || !window.turnstile || turnstileWidgetId === null) return "";
+        return window.turnstile.getResponse(turnstileWidgetId) || "";
+    }
+
+    function resetTurnstile() {
+        if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+    }
+
+    initTurnstile();
+
+    let tempFirstName, tempLastName, tempFullName, tempCategory, tempResult, tempCertificate;
     function resetTempVariables() {
         tempFirstName = null;
         tempLastName = null;
         tempFullName = null;
-        tempEmail = null;
-        tempDob = null;
         tempCategory = null;
         tempResult = null;
         tempCertificate = null;
+    }
+
+    function clearLookupForm() {
+        ['firstNameInput', 'lastNameInput', 'dobInput', 'emailInput', 'schoolSelect'].forEach((id) => {
+            const field = document.getElementById(id);
+            if (field) field.value = '';
+        });
+    }
+
+    function closeResultView() {
+        clearTimeout(resultExpiryTimer);
+        document.getElementById('resultBox').style.display = 'none';
+        ['resultName', 'resultMessage', 'resultText', 'resultCongratulation'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '';
+        });
+        resetTempVariables();
     }
 
     function setCategories(categories) {
@@ -92,9 +141,25 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     });
 
+    const dobInput = document.getElementById('dobInput');
+    if (dobInput) {
+        dobInput.addEventListener('keydown', (event) => event.preventDefault());
+    }
+
+    // Only allow Google Drive certificate links; anything else (e.g. javascript:) is rejected.
     function getDirectDriveLink(shareLink) {
-        const match = shareLink.match(/\/d\/(.*?)\//);
-        return match ? `https://drive.google.com/uc?export=download&id=${match[1]}` : shareLink;
+        if (typeof shareLink !== 'string') return null;
+        let url;
+        try {
+            url = new URL(shareLink);
+        } catch (err) {
+            return null;
+        }
+        if (url.protocol !== 'https:' || url.hostname !== 'drive.google.com') return null;
+        const match = url.pathname.match(/\/d\/([A-Za-z0-9_-]+)/);
+        const fileId = match ? match[1] : url.searchParams.get('id');
+        if (!fileId || !/^[A-Za-z0-9_-]+$/.test(fileId)) return null;
+        return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
     }
 
 
@@ -218,29 +283,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // FETCH STUDENT INFO FROM BACKEND RENDER
     async function updateStudentInfo(firstName, lastName, dob, email, category) {
-        const data = { firstName, lastName, dob, email, category};
+        const data = { firstName, lastName, dob, email, category, turnstileToken: getTurnstileToken() };
         try {
             const response = await fetchWithTimeout(
                 `${BACKEND_BASE_URL}/check-result`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
+                    credentials: "omit",
+                    cache: "no-store",
+                    referrerPolicy: "no-referrer",
                     body: JSON.stringify(data)
                 },
                 6000 // timeout after 6 seconds
             );
             const result = await response.json();
 
-            if (result.success) {
+            if (result.success && result.student) {
                 const student = result.student;
-                tempFirstName    = student.firstName;
-                tempLastName     = student.lastName;
-                tempFullName     = student.fullName;
-                tempEmail        = student.email;
-                tempDob          = student.dob;
+                tempFirstName    = student.firstName || "";
+                tempLastName     = student.lastName || "";
+                tempFullName     = student.fullName || "";
                 tempCategory     = student.category;
                 tempResult       = student.result;
-                tempCertificate  = student.certificate;
+                tempCertificate  = student.certificate || "";
             } else {
                 resetTempVariables();
                 return null;
@@ -248,6 +314,8 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (err) {
             errorText.textContent = "Server not responding. Please try again.";
             return null;
+        } finally {
+            resetTurnstile();
         }
     }
 
@@ -291,13 +359,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 return;
             }
-            if (!dob && !email) {
+            if (!dob) {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
                     loadingOverlay2.style.display = 'none';
                     errorBox.style.display = 'flex';
-                    errorText.textContent = "Please enter your birth date or email.";
+                    errorText.textContent = "Please enter your date of birth.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
                     errorBox.style.display = 'none';
@@ -362,10 +430,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
                             categorySelect.selectedIndex = 0;
                             categorySelect.style.color = '#999';
-                            
+                            clearLookupForm();
+                            clearTimeout(resultExpiryTimer);
+                            resultExpiryTimer = setTimeout(closeResultView, RESULT_VIEW_TTL_MS);
                         }, 1500);
                         document.querySelector('.close-result').addEventListener('click', () => {
-                            document.getElementById('resultBox').style.display = 'none';
+                            closeResultView();
                             emailBox.style.display = 'none';
                         });
                     }
@@ -412,13 +482,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 return;
             }
-            if (!dob && !email) {
+            if (!dob) {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
                     loadingOverlay2.style.display = 'none';
                     errorBox.style.display = 'flex';
-                    errorText.textContent = "Please enter your birth date or email.";
+                    errorText.textContent = "Please enter your date of birth.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
                     errorBox.style.display = 'none';
@@ -581,7 +651,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // LINK FROM RESULT MODAL TO DOWNLOAD CERTIFICATE MODAL
     document.getElementById("openCertLink").addEventListener("click", function(event) {
         event.preventDefault();
-        document.getElementById("resultBox").style.display = "none";
+        closeResultView();
         headerMessage.textContent = "Download Your Certificate!";
         document.getElementById("emailBox").style.display = "flex";
         resetSpinner();
@@ -625,7 +695,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener("click", function(event) {
         const modal = document.getElementById("resultBox");
         if (event.target === modal) {
-            modal.style.display = "none";
+            closeResultView();
         }
     });
     window.addEventListener("click", function(event) {
@@ -677,10 +747,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 // Trigger download
                 const directLink = getDirectDriveLink(tempCertificate);
-                const link = document.createElement('a');
-                link.href = directLink;
-                link.download = 'Certificate.pdf';
-                link.click();
+                if (directLink) {
+                    const link = document.createElement('a');
+                    link.href = directLink;
+                    link.download = 'Certificate.pdf';
+                    link.rel = 'noopener noreferrer';
+                    link.click();
+                } else {
+                    message.textContent = "Certificate is unavailable. Please contact us.";
+                }
+                resetTempVariables();
+                clearLookupForm();
 
                 setTimeout(() => {
                     hideDownloadOverlay();
