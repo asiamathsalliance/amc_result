@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     initTurnstile();
 
-    let tempFirstName, tempLastName, tempFullName, tempCategory, tempResult, tempCertificate;
+    const PLACEHOLDER_COLOR = '#b8bdd8';
+    let tempFirstName, tempLastName, tempFullName, tempCategory, tempResult, tempCertificate, tempCertificates;
     function resetTempVariables() {
         tempFirstName = null;
         tempLastName = null;
@@ -60,6 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
         tempCategory = null;
         tempResult = null;
         tempCertificate = null;
+        tempCertificates = [];
     }
 
     function clearLookupForm() {
@@ -69,15 +71,47 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    function openModal(modal) {
+        if (!modal) return;
+        modal.style.display = 'flex';
+        modal.classList.remove('is-open');
+        void modal.offsetWidth;
+        requestAnimationFrame(() => {
+            modal.classList.add('is-open');
+        });
+    }
+
+    function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        const finish = () => {
+            modal.style.display = 'none';
+            modal.removeEventListener('transitionend', onEnd);
+        };
+        const onEnd = (event) => {
+            if (event.target === modal && event.propertyName === 'opacity') finish();
+        };
+        modal.addEventListener('transitionend', onEnd);
+        setTimeout(finish, 400);
+    }
+
+    function resetCategorySelectColor() {
+        const select = document.getElementById('categorySelect');
+        if (select) select.style.color = PLACEHOLDER_COLOR;
+    }
+
     function closeResultView() {
         clearTimeout(resultExpiryTimer);
-        document.getElementById('resultBox').style.display = 'none';
+        closeModal(document.getElementById('resultBox'));
         ['resultName', 'resultMessage', 'resultText', 'resultCongratulation'].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.textContent = '';
         });
         resetTempVariables();
     }
+
+    const loadingOverlay2 = document.getElementById('loadingOverlay2');
+    const categorySelect = document.getElementById('categorySelect');
 
     function setCategories(categories) {
         categorySelect.innerHTML = `
@@ -90,10 +124,8 @@ document.addEventListener('DOMContentLoaded', function() {
             option.textContent = cat;
             categorySelect.appendChild(option);
         });
+        resetCategorySelectColor();
     }
-
-    const loadingOverlay2 = document.getElementById('loadingOverlay2');
-
 
     const viewResult = document.getElementById('button1'); // View Result
     const downloadCert = document.getElementById('button2'); // download cert.
@@ -104,24 +136,34 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function showDownloadOverlay() {
         if (!downloadOverlay || !downloadContainer) return;
-        downloadOverlay.classList.add('is-open');
         downloadOverlay.style.display = 'flex';
         downloadContainer.style.display = 'flex';
+        downloadOverlay.classList.remove('is-open');
+        void downloadOverlay.offsetWidth;
+        requestAnimationFrame(() => {
+            downloadOverlay.classList.add('is-open');
+        });
     }
 
     function hideDownloadOverlay() {
         if (!downloadOverlay || !downloadContainer) return;
         downloadOverlay.classList.remove('is-open');
-        downloadOverlay.style.display = 'none';
-        downloadContainer.style.display = 'none';
+        const finish = () => {
+            downloadOverlay.style.display = 'none';
+            downloadContainer.style.display = 'none';
+            downloadOverlay.removeEventListener('transitionend', onEnd);
+        };
+        const onEnd = (event) => {
+            if (event.target === downloadOverlay && event.propertyName === 'opacity') finish();
+        };
+        downloadOverlay.addEventListener('transitionend', onEnd);
+        setTimeout(finish, 400);
         if (progressBar) progressBar.style.width = '0%';
         const message = document.getElementById('downloadLabel');
         if (message) message.textContent = '';
     }
 
     hideDownloadOverlay();
-
-    const categorySelect = document.getElementById('categorySelect');
 
     /*get result modal box elements*/
     const emailBox = document.getElementById('emailBox');
@@ -134,12 +176,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const errorText = document.getElementById('errorText');
 
     categorySelect.addEventListener('change', function() {
-    if (this.value) {
-        this.style.color = '#000';
-    } else {
-        this.style.color = '#999';
-    }
+        this.style.color = this.value ? '#111111' : PLACEHOLDER_COLOR;
     });
+    resetCategorySelectColor();
 
     const dobInput = document.getElementById('dobInput');
     if (dobInput) {
@@ -171,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const headerMessage = document.getElementById('headerMessage');
         setCategories(categoriesBtn1);
         headerMessage.textContent = "Check Your Result!";
-        emailBox.style.display = 'flex';
+        openModal(emailBox);
     });
 
     const viewResult8 = document.getElementById('amc8-button1'); // View Result AMC 8
@@ -180,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isAMC8 = true;
         isAIME = false;
         headerMessage.textContent = "Check Your Result!";
-        emailBox.style.display = 'flex';
+        openModal(emailBox);
     });
 
     const viewResultAIME = document.getElementById('aime-button1'); // View Result AIME
@@ -189,7 +228,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isAIME = true;
         isAMC8 = false;
         headerMessage.textContent = "Check Your Result!";
-        emailBox.style.display = 'flex';
+        openModal(emailBox);
     });
 
     const downloadCert8 = document.getElementById('amc8-button2'); // download cert. AMC 8
@@ -199,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isAIME = false;
         const headerMessage = document.getElementById('headerMessage');
         headerMessage.textContent = "Download Your Certificate!";
-        emailBox.style.display = 'flex';
+        openModal(emailBox);
     });
 
     const downloadCertAIME = document.getElementById('aime-button2'); // download cert. AIME
@@ -209,14 +248,14 @@ document.addEventListener('DOMContentLoaded', function() {
         isAMC8 = false;
         const headerMessage = document.getElementById('headerMessage');
         headerMessage.textContent = "Download Your Certificate!";
-        emailBox.style.display = 'flex';
+        openModal(emailBox);
     });
 
     // CLOSE MODAL BUTTON FOR RESULT/CERTIFICATE
     function closeEmailModal() {
-        emailBox.style.display = 'none';
+        closeModal(emailBox);
         document.getElementById("categorySelect").selectedIndex = 0;
-        document.getElementById("categorySelect").style.color = "#999";
+        resetCategorySelectColor();
     }
     closeBox.addEventListener('click', closeEmailModal);
     const closeEmailModalBtn = document.getElementById('closeEmailModal');
@@ -228,31 +267,44 @@ document.addEventListener('DOMContentLoaded', function() {
     downloadCert.addEventListener('click', function() {
         const headerMessage = document.getElementById('headerMessage');
         headerMessage.textContent = "Download Your Certificate!";
-        emailBox.style.display = 'flex';
-
+        openModal(emailBox);
     });
 
     // SPINNER FUNCTIONS / ANIMATIONS. DONT TOUCH!
     function showSpinner() {
         loadingOverlay2.style.display = 'flex';
         const spinner = loadingOverlay2.querySelector('.spinner');
-        spinner.style.display = 'flex'; 
+        spinner.style.display = 'flex';
+        loadingOverlay2.classList.remove('active');
+        void loadingOverlay2.offsetWidth;
         requestAnimationFrame(() => {
             loadingOverlay2.classList.add('active'); // smooth fade in
         });
     }
     function hideSpinnerKeepBackground() {
         const spinner = loadingOverlay2.querySelector('.spinner');
-        spinner.style.display = 'none'; 
+        spinner.style.display = 'none';
     }
     function resetSpinner() {
-        loadingOverlay2.style.display = 'none';
         loadingOverlay2.classList.remove('active');
         const spinner = loadingOverlay2.querySelector('.spinner');
         if (spinner) {
             spinner.style.display = 'none';
         }
-        void loadingOverlay2.offsetWidth; 
+        const finish = () => {
+            loadingOverlay2.style.display = 'none';
+            loadingOverlay2.removeEventListener('transitionend', onEnd);
+        };
+        const onEnd = (event) => {
+            if (event.target === loadingOverlay2 && event.propertyName === 'opacity') finish();
+        };
+        if (loadingOverlay2.style.display === 'flex') {
+            loadingOverlay2.addEventListener('transitionend', onEnd);
+            setTimeout(finish, 400);
+        } else {
+            finish();
+        }
+        void loadingOverlay2.offsetWidth;
     }
 
 
@@ -306,7 +358,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 tempFullName     = student.fullName || "";
                 tempCategory     = student.category;
                 tempResult       = student.result;
-                tempCertificate  = student.certificate || "";
+                tempCertificates = Array.isArray(student.certificates)
+                    ? student.certificates.filter((link) => typeof link === "string" && link.trim())
+                    : [];
+                if (!tempCertificates.length && student.certificate) {
+                    tempCertificates = [student.certificate];
+                }
+                tempCertificate = tempCertificates[0] || "";
             } else {
                 resetTempVariables();
                 return null;
@@ -331,16 +389,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const email = document.getElementById('emailInput').value.trim();
             const categorySelect = document.getElementById('categorySelect');
             const selectedCategory = categorySelect.value;
-            if (!firstName) {
+                    if (!firstName) {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please enter your given first name.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -349,12 +407,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please enter your given last name.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -363,12 +421,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please enter your date of birth.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -377,12 +435,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please select a category.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -401,42 +459,42 @@ document.addEventListener('DOMContentLoaded', function() {
                         showSpinner();
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
-                            loadingOverlay2.style.display = 'none';
-                            errorBox.style.display = 'flex';
+                            resetSpinner();
+                            openModal(errorBox);
                             errorText.textContent = "Server not responding. Please refresh the page.";
                         }, 2000);
                         closeErrorBox.addEventListener('click', function() {
-                            errorBox.style.display = 'none';
+                            closeModal(errorBox);
                         });
                     } else if (tempCategory === null) {
                         showSpinner();
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
-                            loadingOverlay2.style.display = 'none';
-                            errorBox.style.display = 'flex';
+                            resetSpinner();
+                            openModal(errorBox);
                             errorText.textContent = "Unable to find contestant.";
                         }, 2000);
                         closeErrorBox.addEventListener('click', function() {
-                            errorBox.style.display = 'none';
+                            closeModal(errorBox);
                         });
                         return;
                     } else {
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
-                            loadingOverlay2.style.display = 'none';
-                            document.getElementById('emailBox').style.display = 'none';
+                            resetSpinner();
+                            closeModal(emailBox);
 
                             showResultModal(tempFirstName, tempLastName, tempResult, tempCategory, isAMC8, isAIME);
 
                             categorySelect.selectedIndex = 0;
-                            categorySelect.style.color = '#999';
+                            resetCategorySelectColor();
                             clearLookupForm();
                             clearTimeout(resultExpiryTimer);
                             resultExpiryTimer = setTimeout(closeResultView, RESULT_VIEW_TTL_MS);
                         }, 1500);
                         document.querySelector('.close-result').addEventListener('click', () => {
                             closeResultView();
-                            emailBox.style.display = 'none';
+                            closeModal(emailBox);
                         });
                     }
                 } catch (err) {
@@ -458,12 +516,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please enter your given first name.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -472,12 +530,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please enter your given last name.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -486,12 +544,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please enter your date of birth.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -500,12 +558,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
-                    loadingOverlay2.style.display = 'none';
-                    errorBox.style.display = 'flex';
+                    resetSpinner();
+                    openModal(errorBox);
                     errorText.textContent = "Please select a category.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
-                    errorBox.style.display = 'none';
+                    closeModal(errorBox);
                     resetSpinner();
                 });
                 return;
@@ -523,30 +581,30 @@ document.addEventListener('DOMContentLoaded', function() {
                         showSpinner();
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
-                            loadingOverlay2.style.display = 'none';
-                            errorBox.style.display = 'flex';
+                            resetSpinner();
+                            openModal(errorBox);
                             errorText.textContent = "Server not responding. Please refresh the page.";
                         }, 2000);
                         closeErrorBox.addEventListener('click', function() {
-                            errorBox.style.display = 'none';
+                            closeModal(errorBox);
                             loadingOverlay2.classList.remove('active');
                         });
-                    } else if (tempCertificate === "" || tempCategory === null) {
+                    } else if (!tempCertificates.length || tempCategory === null) {
                         showSpinner();
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
-                            loadingOverlay2.style.display = 'none';
-                            errorBox.style.display = 'flex';
+                            resetSpinner();
+                            openModal(errorBox);
                             errorText.textContent = "Certificate has not been released yet.";
                         }, 2000);
                         closeErrorBox.addEventListener('click', function() {
-                            errorBox.style.display = 'none';
+                            closeModal(errorBox);
                             loadingOverlay2.classList.remove('active');
                         });
                     } else {
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
-                            loadingOverlay2.style.display = 'none';
+                            resetSpinner();
                             downloadCertificate();
                         }, 2000);
                     }
@@ -561,8 +619,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // CLOSE BUTTON FOR ALL ERROR MODALS
     document.getElementById('closeError').addEventListener('click', function() {
-        document.getElementById('errorModal').style.display = 'none';
-
+        closeModal(document.getElementById('errorModal'));
     });
 
     // SHOW RESULT / 150 MODAL
@@ -613,11 +670,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 100);
             
         } else {
-            if(isAMC8 == true || isAIME == true) {
-                messageText.textContent = 'Category: ' + tempCategory + ' 2026';
-            } else {
-                messageText.textContent = 'Category: ' + tempCategory + ' 2025';
-            }
+            messageText.textContent = 'Category: ' + tempCategory + ' 2026';
             setTimeout(() => {
                 confetti({
                     particleCount: 250,
@@ -636,8 +689,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     canvas.style.pointerEvents = 'none'; // allow clicks through canvas
                 }
             }, 100);
-        }   
-        modal.style.display = 'flex';
+        }
+        openModal(modal);
     };
 
     // FORMAT NAME
@@ -653,14 +706,14 @@ document.addEventListener('DOMContentLoaded', function() {
         event.preventDefault();
         closeResultView();
         headerMessage.textContent = "Download Your Certificate!";
-        document.getElementById("emailBox").style.display = "flex";
+        openModal(document.getElementById("emailBox"));
         resetSpinner();
     });
 
     /* ENQUIRY MODAL SET UP */
     document.querySelector("#enquiryModal .close-modal").onclick = function() {
         document.getElementById("enquiryForm").reset();
-        document.getElementById("enquiryModal").style.display = "none";
+        closeModal(document.getElementById("enquiryModal"));
     }
 
 
@@ -701,36 +754,61 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener("click", function(event) {
         const modal = document.getElementById("certBox");
         if (event.target === modal) {
-            modal.style.display = "none";
+            closeModal(modal);
         }
     });
     window.addEventListener("click", function(event) {
         const modal = document.getElementById("emailBox");
         if (event.target === modal) {
-            modal.style.display = "none";
+            closeModal(modal);
         }
     });
     window.addEventListener("click", function(event) {
         const modal = document.getElementById("errorModal");
         if (event.target === modal) {
-            modal.style.display = "none";
+            closeModal(modal);
             resetSpinner();
         }
     });
     window.addEventListener("click", function(event) {
         const modal = document.getElementById("enquiryModal");
         if (event.target === modal) {
-            modal.style.display = "none";
+            closeModal(modal);
         }
     });
 
+    function triggerCertificateDownloads(links) {
+        const validLinks = links
+            .map((shareLink) => getDirectDriveLink(shareLink))
+            .filter(Boolean);
 
+        validLinks.forEach((directLink, index) => {
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = directLink;
+                link.download = validLinks.length > 1
+                    ? `Certificate-${index + 1}.pdf`
+                    : 'Certificate.pdf';
+                link.rel = 'noopener noreferrer';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+            }, index * 700);
+        });
+
+        return validLinks.length;
+    }
 
     /* DOWNLOAD CERTIFICATE WITH PROGRESS BAR */
     function downloadCertificate() {
         showDownloadOverlay();
         const message = document.getElementById('downloadLabel');
-        message.textContent = "Downloading...";
+        const certLinks = (tempCertificates && tempCertificates.length)
+            ? tempCertificates
+            : (tempCertificate ? [tempCertificate] : []);
+        message.textContent = certLinks.length > 1
+            ? `Downloading ${certLinks.length} certificates...`
+            : "Downloading...";
 
         progressBar.style.width = '0%'; // reset
 
@@ -739,20 +817,13 @@ document.addEventListener('DOMContentLoaded', function() {
             progress += Math.random() * 5; // uneven progress for realism
             if (progress >= 100) {
                 progress = 100;
-                setTimeout(() => {
-                    message.textContent = "Download Complete!";
-                }, 300);
-                progress = 100;
                 clearInterval(interval);
 
-                // Trigger download
-                const directLink = getDirectDriveLink(tempCertificate);
-                if (directLink) {
-                    const link = document.createElement('a');
-                    link.href = directLink;
-                    link.download = 'Certificate.pdf';
-                    link.rel = 'noopener noreferrer';
-                    link.click();
+                const downloaded = triggerCertificateDownloads(certLinks);
+                if (downloaded > 0) {
+                    message.textContent = downloaded > 1
+                        ? `Download Complete! (${downloaded} files)`
+                        : "Download Complete!";
                 } else {
                     message.textContent = "Certificate is unavailable. Please contact us.";
                 }
@@ -761,10 +832,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 setTimeout(() => {
                     hideDownloadOverlay();
-                    emailBox.style.display = 'none';
+                    closeModal(emailBox);
                     document.getElementById("categorySelect").selectedIndex = 0;
-                    document.getElementById("categorySelect").style.color = "#999";
-                }, 3800);
+                    resetCategorySelectColor();
+                }, 3800 + Math.max(0, downloaded - 1) * 700);
             }
             progressBar.style.width = progress + '%';
         }, 200); // update every 200ms
@@ -791,7 +862,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 setTimeout(() => {
                     hideDownloadOverlay();
-                    document.getElementById("enquiryModal").style.display = "none";
+                    closeModal(document.getElementById("enquiryModal"));
                     document.getElementById("enquiryMessage").value = "";
                 }, 2000);
             }
@@ -944,10 +1015,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     contactTriggers.forEach((trigger) => {
         trigger.addEventListener('click', () => {
-            document.getElementById('enquiryModal').style.display = 'flex';
+            openModal(document.getElementById('enquiryModal'));
             closeMobileNav();
         });
     });
+
+    const enquiryCategory = document.getElementById('enquiryCategory');
+    if (enquiryCategory) {
+        enquiryCategory.style.color = PLACEHOLDER_COLOR;
+        enquiryCategory.addEventListener('change', function() {
+            this.style.color = this.value ? '#111111' : PLACEHOLDER_COLOR;
+        });
+    }
 
     const homeButtons = document.querySelectorAll('.home-button[data-target], .registration-btn[data-target]');
 
