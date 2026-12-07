@@ -777,68 +777,88 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    function triggerCertificateDownloads(links) {
-        const validLinks = links
-            .map((shareLink) => getDirectDriveLink(shareLink))
-            .filter(Boolean);
+    function wait(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+    }
 
-        validLinks.forEach((directLink, index) => {
-            setTimeout(() => {
-                const link = document.createElement('a');
-                link.href = directLink;
-                link.download = validLinks.length > 1
-                    ? `Certificate-${index + 1}.pdf`
-                    : 'Certificate.pdf';
-                link.rel = 'noopener noreferrer';
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-            }, index * 700);
+    function runProgressBar() {
+        return new Promise((resolve) => {
+            if (progressBar) progressBar.style.width = '0%';
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    if (progressBar) progressBar.style.width = '100%';
+                    clearInterval(interval);
+                    resolve();
+                    return;
+                }
+                if (progressBar) progressBar.style.width = progress + '%';
+            }, 200);
         });
+    }
 
-        return validLinks.length;
+    function triggerSingleCertificateDownload(shareLink, index, total) {
+        const directLink = getDirectDriveLink(shareLink);
+        if (!directLink) return false;
+        const link = document.createElement('a');
+        link.href = directLink;
+        link.download = total > 1 ? `Certificate-${index + 1}.pdf` : 'Certificate.pdf';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return true;
     }
 
     /* DOWNLOAD CERTIFICATE WITH PROGRESS BAR */
-    function downloadCertificate() {
+    async function downloadCertificate() {
         showDownloadOverlay();
         const message = document.getElementById('downloadLabel');
         const certLinks = (tempCertificates && tempCertificates.length)
             ? tempCertificates
             : (tempCertificate ? [tempCertificate] : []);
-        message.textContent = certLinks.length > 1
-            ? `Downloading ${certLinks.length} certificates...`
-            : "Downloading...";
+        const total = certLinks.length;
 
-        progressBar.style.width = '0%'; // reset
+        if (!total) {
+            message.textContent = "Certificate is unavailable. Please contact us.";
+            await wait(2200);
+            hideDownloadOverlay();
+            closeModal(emailBox);
+            return;
+        }
 
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += Math.random() * 5; // uneven progress for realism
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(interval);
-
-                const downloaded = triggerCertificateDownloads(certLinks);
-                if (downloaded > 0) {
-                    message.textContent = downloaded > 1
-                        ? `Download Complete! (${downloaded} files)`
-                        : "Download Complete!";
-                } else {
-                    message.textContent = "Certificate is unavailable. Please contact us.";
-                }
-                resetTempVariables();
-                clearLookupForm();
-
-                setTimeout(() => {
-                    hideDownloadOverlay();
-                    closeModal(emailBox);
-                    document.getElementById("categorySelect").selectedIndex = 0;
-                    resetCategorySelectColor();
-                }, 3800 + Math.max(0, downloaded - 1) * 700);
+        let downloaded = 0;
+        for (let i = 0; i < total; i++) {
+            message.textContent = `Downloading Certificate ${i + 1}/${total}`;
+            await runProgressBar();
+            if (triggerSingleCertificateDownload(certLinks[i], i, total)) {
+                downloaded += 1;
             }
-            progressBar.style.width = progress + '%';
-        }, 200); // update every 200ms
+            // Give the OS save/download prompt time before starting the next file.
+            if (i < total - 1) {
+                await wait(2200);
+                if (progressBar) progressBar.style.width = '0%';
+            }
+        }
+
+        if (downloaded > 0) {
+            message.textContent = downloaded > 1
+                ? `Download Complete! (${downloaded}/${total})`
+                : "Download Complete!";
+        } else {
+            message.textContent = "Certificate is unavailable. Please contact us.";
+        }
+
+        resetTempVariables();
+        clearLookupForm();
+
+        await wait(2200);
+        hideDownloadOverlay();
+        closeModal(emailBox);
+        document.getElementById("categorySelect").selectedIndex = 0;
+        resetCategorySelectColor();
     }
 
 

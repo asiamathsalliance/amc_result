@@ -1094,7 +1094,7 @@ button {
   justify-content: center;
   align-items: center;
   padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(10, 14, 30, 0.52), rgba(10, 14, 30, 0.72));
+  background: rgba(7, 12, 28, 0.62);
   backdrop-filter: none;
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -1414,7 +1414,7 @@ select:valid {
   z-index: 80;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(180deg, rgba(10, 14, 30, 0.42), rgba(10, 14, 30, 0.68));
+  background: rgba(13, 10, 62, 0.28);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -1444,7 +1444,7 @@ select:valid {
   z-index: 90;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(180deg, rgba(7, 12, 28, 0.52), rgba(7, 12, 28, 0.78));
+  background: rgba(7, 12, 28, 0.62);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
