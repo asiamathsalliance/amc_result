@@ -53,12 +53,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initTurnstile();
 
     const PLACEHOLDER_COLOR = '#b8bdd8';
-    let tempFirstName, tempLastName, tempFullName, tempCategory, tempResult, tempCertificate, tempCertificates;
+    let tempFirstName, tempLastName, tempFullName, tempCategory, tempYear, tempResult, tempCertificate, tempCertificates;
     function resetTempVariables() {
         tempFirstName = null;
         tempLastName = null;
         tempFullName = null;
         tempCategory = null;
+        tempYear = null;
         tempResult = null;
         tempCertificate = null;
         tempCertificates = [];
@@ -100,6 +101,11 @@ document.addEventListener('DOMContentLoaded', function() {
         if (select) select.style.color = PLACEHOLDER_COLOR;
     }
 
+    function resetYearSelectColor() {
+        const select = document.getElementById('yearSelect');
+        if (select) select.style.color = PLACEHOLDER_COLOR;
+    }
+
     function closeResultView() {
         clearTimeout(resultExpiryTimer);
         closeModal(document.getElementById('resultBox'));
@@ -112,6 +118,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const loadingOverlay2 = document.getElementById('loadingOverlay2');
     const categorySelect = document.getElementById('categorySelect');
+    const yearSelect = document.getElementById('yearSelect');
 
     function setCategories(categories) {
         categorySelect.innerHTML = `
@@ -125,6 +132,25 @@ document.addEventListener('DOMContentLoaded', function() {
             categorySelect.appendChild(option);
         });
         resetCategorySelectColor();
+    }
+
+    function setYears(years) {
+        if (!yearSelect) return;
+        yearSelect.innerHTML = `
+            <option value="" disabled selected hidden>Select your year</option>
+        `;
+        years.forEach((year) => {
+            const option = document.createElement("option");
+            option.value = String(year);
+            option.textContent = String(year);
+            yearSelect.appendChild(option);
+        });
+        if (years.length === 1) {
+            yearSelect.value = String(years[0]);
+            yearSelect.style.color = '#111111';
+        } else {
+            resetYearSelectColor();
+        }
     }
 
     const viewResult = document.getElementById('button1'); // View Result
@@ -180,6 +206,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     resetCategorySelectColor();
 
+    if (yearSelect) {
+        yearSelect.addEventListener('change', function() {
+            this.style.color = this.value ? '#111111' : PLACEHOLDER_COLOR;
+        });
+        resetYearSelectColor();
+    }
+
     const dobInput = document.getElementById('dobInput');
     if (dobInput) {
         dobInput.addEventListener('keydown', (event) => event.preventDefault());
@@ -209,6 +242,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isAIME = false;
         const headerMessage = document.getElementById('headerMessage');
         setCategories(categoriesBtn1);
+        setYears([2026, 2025]);
         headerMessage.textContent = "Check Your Result!";
         openModal(emailBox);
     });
@@ -216,6 +250,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const viewResult8 = document.getElementById('amc8-button1'); // View Result AMC 8
     viewResult8.addEventListener('click', function() {
         setCategories(categoriesBtn2);
+        setYears([2026]);
         isAMC8 = true;
         isAIME = false;
         headerMessage.textContent = "Check Your Result!";
@@ -225,6 +260,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const viewResultAIME = document.getElementById('aime-button1'); // View Result AIME
     viewResultAIME.addEventListener('click', function() {
         setCategories(categoriesBtn3);
+        setYears([2026]);
         isAIME = true;
         isAMC8 = false;
         headerMessage.textContent = "Check Your Result!";
@@ -234,6 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const downloadCert8 = document.getElementById('amc8-button2'); // download cert. AMC 8
     downloadCert8.addEventListener('click', function() {
         setCategories(categoriesBtn2);
+        setYears([2026]);
         isAMC8 = true;
         isAIME = false;
         const headerMessage = document.getElementById('headerMessage');
@@ -244,6 +281,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const downloadCertAIME = document.getElementById('aime-button2'); // download cert. AIME
     downloadCertAIME.addEventListener('click', function() {
         setCategories(categoriesBtn3);
+        setYears([2026]);
         isAIME = true;
         isAMC8 = false;
         const headerMessage = document.getElementById('headerMessage');
@@ -256,6 +294,10 @@ document.addEventListener('DOMContentLoaded', function() {
         closeModal(emailBox);
         document.getElementById("categorySelect").selectedIndex = 0;
         resetCategorySelectColor();
+        if (yearSelect) {
+            yearSelect.selectedIndex = 0;
+            resetYearSelectColor();
+        }
     }
     closeBox.addEventListener('click', closeEmailModal);
     const closeEmailModalBtn = document.getElementById('closeEmailModal');
@@ -265,6 +307,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // DOWNLOAD CERTIFICATE BUTTON
     downloadCert.addEventListener('click', function() {
+        isAMC8 = false;
+        isAIME = false;
+        setCategories(categoriesBtn1);
+        setYears([2026, 2025]);
         const headerMessage = document.getElementById('headerMessage');
         headerMessage.textContent = "Download Your Certificate!";
         openModal(emailBox);
@@ -334,8 +380,16 @@ document.addEventListener('DOMContentLoaded', function() {
     keepBackendAwake();
 
     // FETCH STUDENT INFO FROM BACKEND RENDER
-    async function updateStudentInfo(firstName, lastName, dob, email, category) {
-        const data = { firstName, lastName, dob, email, category, turnstileToken: getTurnstileToken() };
+    async function updateStudentInfo(firstName, lastName, dob, email, category, year) {
+        const data = {
+            firstName,
+            lastName,
+            dob,
+            email,
+            category,
+            year: Number(year),
+            turnstileToken: getTurnstileToken()
+        };
         try {
             const response = await fetchWithTimeout(
                 `${BACKEND_BASE_URL}/check-result`,
@@ -357,6 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 tempLastName     = student.lastName || "";
                 tempFullName     = student.fullName || "";
                 tempCategory     = student.category;
+                tempYear         = student.year || Number(year) || null;
                 tempResult       = student.result;
                 tempCertificates = Array.isArray(student.certificates)
                     ? student.certificates.filter((link) => typeof link === "string" && link.trim())
@@ -389,6 +444,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const email = document.getElementById('emailInput').value.trim();
             const categorySelect = document.getElementById('categorySelect');
             const selectedCategory = categorySelect.value;
+            const selectedYear = yearSelect ? yearSelect.value : "";
                     if (!firstName) {
                 showSpinner();
                 setTimeout(() => {
@@ -431,6 +487,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 return;
             }
+            if (!selectedYear) {
+                showSpinner();
+                setTimeout(() => {
+                    hideSpinnerKeepBackground();
+                    resetSpinner();
+                    openModal(errorBox);
+                    errorText.textContent = "Please select a year.";
+                }, 2000);
+                closeErrorBox.addEventListener('click', function() {
+                    closeModal(errorBox);
+                    resetSpinner();
+                });
+                return;
+            }
             if(!selectedCategory) {
                 showSpinner();
                 setTimeout(() => {
@@ -452,7 +522,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     resetSpinner();
                     showSpinner();
 
-                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory);
+                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory, selectedYear);
 
 
                     if (errorText.textContent === "Server not responding. Please try again.") {
@@ -484,10 +554,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             resetSpinner();
                             closeModal(emailBox);
 
-                            showResultModal(tempFirstName, tempLastName, tempResult, tempCategory, isAMC8, isAIME);
+                            showResultModal(tempFirstName, tempLastName, tempResult, tempCategory, tempYear, isAMC8, isAIME);
 
                             categorySelect.selectedIndex = 0;
                             resetCategorySelectColor();
+                            if (yearSelect) {
+                                yearSelect.selectedIndex = 0;
+                                resetYearSelectColor();
+                            }
                             clearLookupForm();
                             clearTimeout(resultExpiryTimer);
                             resultExpiryTimer = setTimeout(closeResultView, RESULT_VIEW_TTL_MS);
@@ -512,6 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const email = document.getElementById('emailInput').value.trim();
             const categorySelect = document.getElementById('categorySelect');
             const selectedCategory = categorySelect.value;
+            const selectedYear = yearSelect ? yearSelect.value : "";
             if (!firstName) {
                 showSpinner();
                 setTimeout(() => {
@@ -554,6 +629,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 return;
             }
+            if (!selectedYear) {
+                showSpinner();
+                setTimeout(() => {
+                    hideSpinnerKeepBackground();
+                    resetSpinner();
+                    openModal(errorBox);
+                    errorText.textContent = "Please select a year.";
+                }, 2000);
+                closeErrorBox.addEventListener('click', function() {
+                    closeModal(errorBox);
+                    resetSpinner();
+                });
+                return;
+            }
             if(!selectedCategory) {
                 showSpinner();
                 setTimeout(() => {
@@ -575,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     resetSpinner();
                     showSpinner();
 
-                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory);
+                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory, selectedYear);
 
                     if(errorText.textContent === "Server not responding. Please try again.") {
                         showSpinner();
@@ -623,12 +712,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // SHOW RESULT / 150 MODAL
-    function showResultModal(tempFirstName, tempLastName, tempResult, tempCategory, isAMC8, isAIME) {
+    function showResultModal(tempFirstName, tempLastName, tempResult, tempCategory, tempYear, isAMC8, isAIME) {
         const modal = document.getElementById('resultBox');
         const name = document.getElementById('resultName');
         const messageText = document.getElementById('resultMessage');
         const scoreText = document.getElementById('resultText');
         const congratulationMessage = document.getElementById('resultCongratulation');
+        const displayYear = tempYear || 2026;
 
         if(isAMC8 == true) {
             congratulationMessage.textContent = 'Congratulations for completing AMC 8!';
@@ -670,7 +760,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 100);
             
         } else {
-            messageText.textContent = 'Category: ' + tempCategory + ' 2026';
+            messageText.textContent = 'Category: ' + tempCategory + ' ' + displayYear;
             setTimeout(() => {
                 confetti({
                     particleCount: 250,
@@ -859,6 +949,10 @@ document.addEventListener('DOMContentLoaded', function() {
         closeModal(emailBox);
         document.getElementById("categorySelect").selectedIndex = 0;
         resetCategorySelectColor();
+        if (yearSelect) {
+            yearSelect.selectedIndex = 0;
+            resetYearSelectColor();
+        }
     }
 
 

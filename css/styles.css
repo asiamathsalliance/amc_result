@@ -1387,12 +1387,14 @@ select:valid {
 }
 
 #categorySelect,
+#yearSelect,
 #enquiryCategory,
 #dobInput {
   color: var(--text-muted);
 }
 
 #categorySelect:valid,
+#yearSelect:valid,
 #enquiryCategory:valid,
 #dobInput:valid {
   color: #111111;
