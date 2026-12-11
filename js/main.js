@@ -997,7 +997,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const aimeDropdownTrigger = document.getElementById('aimeDropdownTrigger');
     const aimeDropdownMenu = document.getElementById('aimeDropdownMenu');
     const contactTriggers = document.querySelectorAll('.contact-nav');
-    const headerHeight = 76;
+    const headerHeight = 116;
     const headerOffset = 92;
 
     function closeAimeDropdown() {
