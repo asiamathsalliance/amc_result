@@ -299,7 +299,7 @@ h3 {
 .announcement-track {
   display: flex;
   width: max-content;
-  animation: announcement-scroll 38s linear infinite;
+  animation: announcement-scroll 42s linear infinite;
 }
 
 .announcement-bar:hover .announcement-track {
@@ -308,9 +308,10 @@ h3 {
 
 .announcement-item {
   flex-shrink: 0;
-  padding-right: 120px;
-  font-size: 0.92rem;
+  padding-right: clamp(72px, 12vw, 160px);
+  font-size: clamp(0.82rem, 2.1vw, 0.92rem);
   font-weight: 500;
+  line-height: 40px;
   white-space: nowrap;
 }
 
@@ -1560,16 +1561,19 @@ select:valid {
 
 #errorText {
   color: #111111;
-  font-size: 1.08rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
   text-align: center;
   margin: 0;
+  max-width: 32ch;
+  text-wrap: balance;
 }
 
 #errorModal .modal-content {
-  width: min(360px, 86vw);
+  width: min(420px, 90vw);
   min-height: auto;
   max-height: none;
-  padding: 30px 20px 22px;
+  padding: 30px 22px 22px;
   display: flex;
   align-items: center;
   justify-content: center;

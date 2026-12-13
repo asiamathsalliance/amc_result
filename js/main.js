@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             hideSpinnerKeepBackground();
                             resetSpinner();
                             openModal(errorBox);
-                            errorText.textContent = "Unable to find contestant.";
+                            errorText.textContent = "Contestant not found, or the result has not been released yet.";
                         }, 2000);
                         closeErrorBox.addEventListener('click', function() {
                             closeModal(errorBox);
@@ -678,7 +678,19 @@ document.addEventListener('DOMContentLoaded', function() {
                             closeModal(errorBox);
                             loadingOverlay2.classList.remove('active');
                         });
-                    } else if (!tempCertificates.length || tempCategory === null) {
+                    } else if (tempCategory === null) {
+                        showSpinner();
+                        setTimeout(() => {
+                            hideSpinnerKeepBackground();
+                            resetSpinner();
+                            openModal(errorBox);
+                            errorText.textContent = "Contestant not found, or the result has not been released yet.";
+                        }, 2000);
+                        closeErrorBox.addEventListener('click', function() {
+                            closeModal(errorBox);
+                            loadingOverlay2.classList.remove('active');
+                        });
+                    } else if (!tempCertificates.length) {
                         showSpinner();
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
