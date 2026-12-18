@@ -906,12 +906,39 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!directLink) return false;
         const link = document.createElement('a');
         link.href = directLink;
-        link.download = total > 1 ? `Certificate-${index + 1}.pdf` : 'Certificate.pdf';
+        link.target = '_blank';
         link.rel = 'noopener noreferrer';
+        link.download = total > 1 ? `Certificate-${index + 1}.pdf` : 'Certificate.pdf';
         document.body.appendChild(link);
         link.click();
         link.remove();
         return true;
+    }
+
+    // The save window blurs this page. Start the next file only after it closes,
+    // so the browser is not asked for two saves at once.
+    function waitUntilSaveWindowCloses() {
+        return new Promise((resolve) => {
+            let settled = false;
+            let sawBlur = false;
+            const finish = () => {
+                if (settled) return;
+                settled = true;
+                window.removeEventListener('blur', onBlur);
+                window.removeEventListener('focus', onFocus);
+                clearTimeout(noDialogTimer);
+                clearTimeout(safetyTimer);
+                resolve();
+            };
+            const onBlur = () => { sawBlur = true; };
+            const onFocus = () => { if (sawBlur) finish(); };
+            window.addEventListener('blur', onBlur);
+            window.addEventListener('focus', onFocus);
+            const noDialogTimer = setTimeout(() => {
+                if (!sawBlur) finish();
+            }, 1800);
+            const safetyTimer = setTimeout(finish, 120000);
+        });
     }
 
     /* DOWNLOAD CERTIFICATE WITH PROGRESS BAR */
@@ -919,7 +946,7 @@ document.addEventListener('DOMContentLoaded', function() {
         showDownloadOverlay();
         const message = document.getElementById('downloadLabel');
         const certLinks = (tempCertificates && tempCertificates.length)
-            ? tempCertificates
+            ? [...tempCertificates]
             : (tempCertificate ? [tempCertificate] : []);
         const total = certLinks.length;
 
@@ -934,14 +961,15 @@ document.addEventListener('DOMContentLoaded', function() {
         let downloaded = 0;
         for (let i = 0; i < total; i++) {
             message.textContent = `Downloading Certificate ${i + 1}/${total}`;
+            if (progressBar) progressBar.style.width = '0%';
             await runProgressBar();
+            const saveClosed = i < total - 1 ? waitUntilSaveWindowCloses() : null;
             if (triggerSingleCertificateDownload(certLinks[i], i, total)) {
                 downloaded += 1;
             }
-            // Give the OS save/download prompt time before starting the next file.
-            if (i < total - 1) {
-                await wait(2200);
-                if (progressBar) progressBar.style.width = '0%';
+            if (saveClosed) {
+                message.textContent = `Save certificate ${i + 1}/${total}. The next one starts after you close the save window.`;
+                await saveClosed;
             }
         }
 

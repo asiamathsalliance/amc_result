@@ -1120,6 +1120,15 @@ button {
   color: #7b80a2;
 }
 
+.amc-award-note {
+  margin: 12px 0 0;
+  max-width: 580px;
+  color: #5c6180;
+  font-size: clamp(0.92rem, 1.6vw, 1.02rem);
+  line-height: 1.55;
+  font-style: italic;
+}
+
 .amc1012-table-img,
 .amc8-hero-img {
   width: min(100%, 600px);
@@ -1264,6 +1273,10 @@ textarea:focus {
   margin-top: 54px;
   margin-bottom: 2px;
   justify-content: center;
+}
+
+#emailBox .modal-buttons {
+  margin-top: 18px;
 }
 
 .modal-buttons button,
