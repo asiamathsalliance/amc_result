@@ -901,44 +901,17 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function triggerSingleCertificateDownload(shareLink, index, total) {
+    function triggerSingleCertificateDownload(shareLink) {
         const directLink = getDirectDriveLink(shareLink);
         if (!directLink) return false;
-        const link = document.createElement('a');
-        link.href = directLink;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.download = total > 1 ? `Certificate-${index + 1}.pdf` : 'Certificate.pdf';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        // Drive sends the PDF as an attachment. A hidden frame starts the download
+        // without a popup, which browsers block after the progress-bar delay.
+        const frame = document.createElement('iframe');
+        frame.hidden = true;
+        frame.src = directLink;
+        document.body.appendChild(frame);
+        setTimeout(() => frame.remove(), 60000);
         return true;
-    }
-
-    // The save window blurs this page. Start the next file only after it closes,
-    // so the browser is not asked for two saves at once.
-    function waitUntilSaveWindowCloses() {
-        return new Promise((resolve) => {
-            let settled = false;
-            let sawBlur = false;
-            const finish = () => {
-                if (settled) return;
-                settled = true;
-                window.removeEventListener('blur', onBlur);
-                window.removeEventListener('focus', onFocus);
-                clearTimeout(noDialogTimer);
-                clearTimeout(safetyTimer);
-                resolve();
-            };
-            const onBlur = () => { sawBlur = true; };
-            const onFocus = () => { if (sawBlur) finish(); };
-            window.addEventListener('blur', onBlur);
-            window.addEventListener('focus', onFocus);
-            const noDialogTimer = setTimeout(() => {
-                if (!sawBlur) finish();
-            }, 1800);
-            const safetyTimer = setTimeout(finish, 120000);
-        });
     }
 
     /* DOWNLOAD CERTIFICATE WITH PROGRESS BAR */
@@ -963,13 +936,11 @@ document.addEventListener('DOMContentLoaded', function() {
             message.textContent = `Downloading Certificate ${i + 1}/${total}`;
             if (progressBar) progressBar.style.width = '0%';
             await runProgressBar();
-            const saveClosed = i < total - 1 ? waitUntilSaveWindowCloses() : null;
-            if (triggerSingleCertificateDownload(certLinks[i], i, total)) {
+            if (triggerSingleCertificateDownload(certLinks[i])) {
                 downloaded += 1;
             }
-            if (saveClosed) {
-                message.textContent = `Save certificate ${i + 1}/${total}. The next one starts after you close the save window.`;
-                await saveClosed;
+            if (i < total - 1) {
+                await wait(2500);
             }
         }
 
