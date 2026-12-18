@@ -959,6 +959,26 @@ button {
   color: #ffffff;
 }
 
+.aime-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--chartreuse);
+  padding: 12px 28px;
+  background: var(--chartreuse);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.aime-info-btn:hover {
+  background: #b9d85f;
+  border-color: #b9d85f;
+  color: var(--navy);
+}
+
 #amcSection {
   background: var(--section-lavender);
 }
@@ -1960,7 +1980,8 @@ select:valid {
 
   #button1, #button2,
   #amc8-button1, #amc8-button2,
-  #aime-button1, #aime-button2 {
+  #aime-button1, #aime-button2,
+  .aime-info-btn {
     width: 100%;
     margin-top: 0;
   }
